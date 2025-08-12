@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Crumblr</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">Crumblr</span>
+        <span>Share pastel moments</span>
+      </div>
+      <div>
+        <button id="btnShowLogin" class="btn">Login</button>
+        <button id="btnShowRegister" class="btn ghost">Register</button>
+        <button id="btnLogout" class="btn danger" style="display:none;">Logout</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div id="uploader" class="card" style="display:none;">
+          <h3 style="margin:4px 0 10px;">Create a post</h3>
+          <div class="inputs">
+            <input id="caption" type="text" placeholder="Caption (optional)"/>
+            <input id="file" type="file" accept="image/*"/>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button id="btnUpload" class="btn primary">Upload & Post</button>
+            <button id="btnRefresh" class="btn">Refresh Feed</button>
+          </div>
+          <div class="kb" style="margin-top:8px;">
+            <span class="pill">PNG</span><span class="pill">JPG</span><span class="pill">WEBP</span><span class="pill">≤ 10MB</span>
+          </div>
+        </div>
+
+        <div class="card" id="authCard" style="display:none;">
+          <div id="loginForm">
+            <h3>Login</h3>
+            <div class="inputs" style="margin-top:6px;">
+              <input id="loginEmail" type="email" placeholder="Email"/>
+              <input id="loginPassword" type="password" placeholder="Password"/>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button id="btnLogin" class="btn primary">Login</button>
+              <button id="btnCancelAuth" class="btn">Cancel</button>
+            </div>
+          </div>
+
+          <div id="registerForm" style="display:none;">
+            <h3>Register</h3>
+            <div class="inputs" style="margin-top:6px;">
+              <input id="regName" type="text" placeholder="Name"/>
+              <input id="regEmail" type="email" placeholder="Email"/>
+              <input id="regPassword" type="password" placeholder="Password"/>
+              <input id="regPassword2" type="password" placeholder="Confirm Password"/>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button id="btnRegister" class="btn primary">Create account</button>
+              <button id="btnCancelAuth2" class="btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer small">© Crumblr • Built for speed with S3 + CloudFront</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0;">Feed</h3>
+          <button id="btnMore" class="btn">Load more</button>
+        </div>
+        <div id="feed" class="feed" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="env.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
